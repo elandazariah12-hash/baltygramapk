@@ -54,7 +54,16 @@ class MainActivity : Activity() {
             if (it.isAvailable) "${it.displayName} — available" else "${it.displayName} — coming later"
         }
         transportPicker.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, options)
-        transportPicker.isEnabled = false
+        transportPicker.isEnabled = true
+        transportPicker.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+            override fun onNothingSelected(parent: android.widget.AdapterView<*>?) = Unit
+            override fun onItemSelected(parent: android.widget.AdapterView<*>?, view: View?, position: Int, id: Long) {
+                if (position != 0) {
+                    Toast.makeText(this@MainActivity, "That transport module is not implemented yet.", Toast.LENGTH_SHORT).show()
+                    transportPicker.setSelection(0)
+                }
+            }
+        }
         root.addView(transportPicker)
         root.addView(space(12))
         root.addView(label("WireGuard configuration"))
