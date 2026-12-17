@@ -1,7 +1,9 @@
 package site.baltygram.vpn
 
-import android.net.VpnService
+import com.wireguard.android.backend.GoBackend
 
-/** Does not create a TUN interface until a real transport backend is integrated.
- * An unhandled TUN interface would silently break selected apps' connectivity. */
-class BaltyVpnService : VpnService()
+/**
+ * WireGuard's supported userspace backend owns the TUN interface and packet forwarding.
+ * Do not replace this with a plain VpnService unless implementing a complete packet engine.
+ */
+class BaltyVpnService : GoBackend.VpnService()
